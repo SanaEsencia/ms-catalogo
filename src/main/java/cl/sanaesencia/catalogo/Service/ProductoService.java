@@ -23,4 +23,20 @@ public class ProductoService {
         return productoRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("Producto con id " + id + " no encontrado"));
     }
+
+    public Producto crear(Producto producto) {
+        producto.setId(null);
+        return productoRepository.save(producto);
+    }
+
+    public Producto actualizar(Long id, Producto datos) {
+        obtener(id);
+        datos.setId(id);
+        return productoRepository.save(datos);
+    }
+
+    public void eliminar(Long id) {
+        obtener(id);
+        productoRepository.deleteById(id);
+    }
 }
